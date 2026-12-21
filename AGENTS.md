@@ -233,7 +233,9 @@ below.
   Import package list screen: Load parses an uploaded list (at most 256 KiB) and
   previews each row's state; new rows start selected, existing ones change only
   when the user selects them. Import writes the desired index and Import and
-  install also synchronizes, with one counted notification.
+  install also synchronizes, with one counted notification. Only development
+  offers the Import toolbar action and the screen's write actions; the packages
+  transfer API refuses writes elsewhere.
 - Secrets lists names and update times. Add/edit starts with a blank password
   field, never calls secret get, clears the submitted model value, and
   overwrites the named value through `the8020/secrets/mod.ts`. One field group

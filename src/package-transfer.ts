@@ -494,6 +494,8 @@ export async function packageImport(
     selected: Set<string>;
   }>({ selected: new Set() });
   let preview = state.file ? await previewImport(state.file) : [];
+  // Outside development the list can only be previewed.
+  const writable = await packages.isDevelopment();
   while (true) {
     const upload = fileUpload({
       maximumBytes: MAX_FILE_BYTES,
@@ -530,7 +532,7 @@ export async function packageImport(
       header: {
         actions: [
           { id: "load", label: msg("package_transfer.load"), kind: "primary" },
-          ...(preview.length
+          ...(preview.length && writable
             ? [
               { id: "import", label: msg("package_transfer.import") },
               {
