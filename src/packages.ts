@@ -216,8 +216,10 @@ export async function packageList(
         ...packageListLayout,
         root: {
           ...packageListLayout.root,
+          // Test and production take packages from development via
+          // Deployments; a package list would bypass it.
           toolbar: packageListLayout.root.toolbar.filter((action) =>
-            action.id !== "local"
+            action.id !== "local" && action.id !== "import"
           ),
         },
       },
